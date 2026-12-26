@@ -1,0 +1,11 @@
+Employees = COUNTROWS ( fact_employee )
+Leavers = SUM ( fact_employee[left_flag] )
+Attrition % = DIVIDE ( [Leavers], [Employees] )
+Company Attrition % = CALCULATE ( [Attrition %], ALL ( fact_employee ), ALL ( dim_job ) )
+Gap vs Company = [Attrition %] - [Company Attrition %]
+Avg Monthly Income = AVERAGE ( fact_employee[monthly_income] )
+Avg Tenure = AVERAGE ( fact_employee[years_at_company] )
+Priority Group Attrition % =
+    CALCULATE ( [Attrition %], fact_employee[overtime] = "Yes", fact_employee[years_at_company] <= 5 )
+Leaver Annual Income =
+    SUMX ( FILTER ( fact_employee, fact_employee[left_flag] = 1 ), fact_employee[monthly_income] * 12 )

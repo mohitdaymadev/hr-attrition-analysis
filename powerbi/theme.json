@@ -1,0 +1,13 @@
+{
+  "name": "HR Navy",
+  "dataColors": [
+    "#2a7f86",
+    "#c8553d",
+    "#14213d",
+    "#e9a23b",
+    "#7b8794"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#14213d",
+  "tableAccent": "#14213d"
+}
